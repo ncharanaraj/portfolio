@@ -13,6 +13,7 @@ import "./Header.css";
 const sections = [
   { id: "top", label: "Home" },
   { id: "about", label: "About" },
+  { id: "experience", label: "Experience" },
   { id: "projects-section", label: "Projects" },
   { id: "contactme-section", label: "Contact" },
 ];

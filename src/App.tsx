@@ -1,3 +1,4 @@
+import ExperienceSection from "./components/ExperienceSection";
 import AboutSection from "./components/AboutSection";
 import { usePortfolioTheme } from "./usePortfolioTheme";
 import { ChakraProvider, extendTheme } from "@chakra-ui/react";
@@ -27,6 +28,7 @@ function App() {
       <main id="top" tabIndex={-1}>
         <LandingSection />
         <AboutSection />
+        <ExperienceSection />
         <ProjectsSection />
         <ContactMeSection />
       </main>

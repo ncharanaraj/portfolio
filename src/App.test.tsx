@@ -1,11 +1,11 @@
-import { render, screen, cleanup } from "@testing-library/react";
+import { render, screen, cleanup, fireEvent } from "@testing-library/react";
 import { afterEach, expect, test } from "vitest";
 import App from "./App";
 
 afterEach(cleanup);
 test("section links point to existing sections", () => {
   render(<App />);
-  for (const name of ["About", "Projects", "Contact"]) {
+  for (const name of ["About", "Experience", "Projects", "Contact"]) {
     const link = screen.getByRole("link", { name }) as HTMLAnchorElement;
     expect(
       document
@@ -49,4 +49,19 @@ test("hero introduces the developer and links to the project showcase", () => {
   expect(screen.getByRole("region", { name: "Behind the Code." }).id).toBe(
     "about",
   );
+});
+
+test("experience keeps the latest role visible and lets visitors expand older work", () => {
+  render(<App />);
+  expect(
+    screen.getByRole("heading", { name: "Associate Engineer" }),
+  ).toBeTruthy();
+  const button = screen.getByRole("button", { name: "Open Source Developer" });
+  const panel = document.getElementById(button.getAttribute("aria-controls")!)!;
+  expect(panel.hidden).toBe(true);
+  fireEvent.click(button);
+  expect(panel.hidden).toBe(false);
+  expect(panel.textContent).toContain("Copy Link");
+  fireEvent.click(button);
+  expect(button.getAttribute("aria-expanded")).toBe("false");
 });
