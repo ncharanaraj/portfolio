@@ -12,7 +12,12 @@ const Card = ({
   imageSrc: string;
 }) => {
   return (
-    <VStack backgroundColor="white" color="black" borderRadius="xl">
+    <VStack
+      backgroundColor="var(--color-panel)"
+      color="var(--color-ink)"
+      border="1px solid var(--color-line)"
+      borderRadius="xl"
+    >
       <Image src={imageSrc} alt={title} borderRadius="xl" />
       <VStack spacing={4} p={4} alignItems="flex-start">
         <HStack justifyContent="space-between" alignItems="center">
@@ -20,7 +25,7 @@ const Card = ({
             {title}
           </Heading>
         </HStack>
-        <Text color="#64748b" fontSize="lg">
+        <Text color="var(--color-muted)" fontSize="lg">
           {description}
         </Text>
         <HStack spacing={2} alignItems="center">

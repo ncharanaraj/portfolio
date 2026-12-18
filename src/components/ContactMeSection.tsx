@@ -4,8 +4,7 @@ import FullScreenSection from "./FullScreenSection";
 export default function ContactMeSection() {
   return (
     <FullScreenSection
-      isDarkBackground
-      backgroundColor="#512DA8"
+      backgroundColor="var(--color-surface)"
       justifyContent="center"
       spacing={8}
     >

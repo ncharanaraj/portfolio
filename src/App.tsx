@@ -1,3 +1,4 @@
+import { usePortfolioTheme } from "./usePortfolioTheme";
 import { ChakraProvider, extendTheme } from "@chakra-ui/react";
 import Header from "./components/Header";
 import LandingSection from "./components/LandingSection";
@@ -18,14 +19,15 @@ const theme = extendTheme({
 });
 
 function App() {
+  const { manager, mode, toggle, reset, followsSystem } = usePortfolioTheme();
   return (
-    <ChakraProvider theme={theme}>
+    <ChakraProvider theme={theme} colorModeManager={manager}>
       <main>
-        <Header />
+        <Header mode={mode} toggle={toggle} />
         <LandingSection />
         <ProjectsSection />
         <ContactMeSection />
-        <Footer />
+        <Footer reset={reset} followsSystem={followsSystem} />
       </main>
     </ChakraProvider>
   );

@@ -1,3 +1,4 @@
+import ThemeToggle, { type ToggleProps } from "./ThemeToggle";
 import { useEffect, useRef } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
@@ -27,7 +28,7 @@ const socials = [
   },
 ];
 
-const Header = () => {
+const Header = (props: ToggleProps) => {
   const headerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -39,7 +40,10 @@ const Header = () => {
       if (!headerElement) {
         return;
       }
-      if (prevScrollPos > currentScrollPos) {
+      if (
+        headerElement.matches(":focus-within") ||
+        prevScrollPos > currentScrollPos
+      ) {
         headerElement.style.transform = "translateY(0)";
       } else {
         headerElement.style.transform = "translateY(-200px)";
@@ -74,18 +78,23 @@ const Header = () => {
       transitionProperty="transform"
       transitionDuration=".3s"
       transitionTimingFunction="ease-in-out"
-      backgroundColor="#18181b"
+      backgroundColor="var(--color-panel)"
+      borderBottom="1px solid var(--color-line)"
       ref={headerRef}
+      onFocus={(e) => {
+        e.currentTarget.style.transform = "translateY(0)";
+      }}
     >
-      <Box color="white" maxWidth="1280px" margin="0 auto">
+      <Box color="var(--color-ink)" maxWidth="1280px" margin="0 auto">
         <HStack
-          px={16}
-          py={4}
+          px={{ base: 3, md: 12 }}
+          flexWrap="wrap"
+          py={2}
           justifyContent="space-between"
           alignItems="center"
         >
           <nav>
-            <HStack spacing={8}>
+            <HStack spacing={{ base: 3, md: 8 }}>
               {socials.map(({ icon, url }) => (
                 <a
                   key={url}
@@ -94,13 +103,13 @@ const Header = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <FontAwesomeIcon icon={icon} size="2x" key={url} />
+                  <FontAwesomeIcon icon={icon} size="lg" key={url} />
                 </a>
               ))}
             </HStack>
           </nav>
           <nav>
-            <HStack spacing={8}>
+            <HStack spacing={{ base: 3, md: 8 }}>
               <a href="#projects-section" onClick={handleClick("projects")}>
                 Projects
               </a>
@@ -109,6 +118,7 @@ const Header = () => {
               </a>
             </HStack>
           </nav>
+          <ThemeToggle {...props} />
         </HStack>
       </Box>
     </Box>

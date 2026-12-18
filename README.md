@@ -9,7 +9,14 @@ This portfolio is being redesigned to showcase React and Angular work, with MERN
 - **Step 5 complete.** The annotated tag [cra-baseline](https://github.com/ncharanaraj/portfolio/tree/cra-baseline) preserves the committed React 18 app and lockfile at `9f07ea8`.
 - **Step 6 complete.** Migrated the app and tests to TypeScript, replaced Create React App with Vite and added Vitest. The contact section now opens an email draft instead of simulating delivery.
 - **Step 7 complete.** Connected Tailwind CSS 4 to Vite and applied the V2 typography to the existing layout.
-- **Next up — Step 8.** Add a theme switcher and persist the selected theme.
+- **Step 8 complete.** The header switches between light and dark themes. The footer restores the system preference.
+- **Next up — Step 9.** Build the V2 header and mobile navigation.
+
+## Theme behavior
+
+The page follows the device color scheme until you choose a theme. The header button shows the mode it will switch to. A manual choice is saved under `portfolio-theme` in local storage and shared across tabs. Select **Use system theme** in the footer to remove the override. With storage blocked, a manual choice lasts until reload.
+
+The small script in [index.html](index.html) applies the initial theme before React loads. Keep its storage key and fallback behavior aligned with [usePortfolioTheme](src/usePortfolioTheme.ts), which handles live changes and synchronizes Chakra with the CSS tokens.
 
 ## Design system
 
@@ -17,7 +24,7 @@ This portfolio is being redesigned to showcase React and Angular work, with MERN
 
 - Use `font-display` for Instrument Serif, `font-sans` for Inter and `font-mono` for Source Code Pro. Vite bundles the Latin WOFF2 files locally.
 - Pair `text-display-lg-mobile` with `md:text-display-lg` for the hero. The type scale includes line height, tracking and weight.
-- Use `bg-surface text-ink`, `text-muted`, `border-line` and `bg-accent text-on-accent`. Adding the `dark` class to the HTML element switches these tokens. Existing hard-coded Chakra section colors remain until those sections are rebuilt.
+- Use `bg-surface text-ink`, `text-muted`, `border-line` and `bg-accent text-on-accent`. Adding the `dark` class to the HTML element switches these tokens. The existing Chakra sections use the same color variables.
 - Use `page-shell` for a centered layout capped at 1200px and `py-section` for 64px vertical spacing. At a 16px base, sm, md, lg, xl and 2xl start at 480, 768, 1024, 1280 and 1440px respectively.
 
 ## Restore the original app
@@ -43,7 +50,7 @@ Use Node.js 22.22.2+, 24.15+ or 26.x and npm. Run these commands at the reposito
 | `npm ci` | Install the locked dependencies |
 | `npm run dev` or `npm start` | Start Vite, normally at http://localhost:5173 |
 | `npm run typecheck` | Check TypeScript without emitting files |
-| `npm test` | Run the navigation and contact tests once |
+| `npm test` | Run navigation, contact and theme tests |
 | `npm run build` | Type-check and build into `dist/` |
 | `npm run preview` | Serve the production build locally |
 

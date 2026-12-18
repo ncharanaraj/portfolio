@@ -7,6 +7,30 @@
       name="description"
       content="Charanaraj N's front-end development portfolio, projects and contact information."
     />
+    <!-- Apply the stored or system theme before the first paint. -->
+    <script>
+      (() => {
+        let saved;
+        try {
+          saved = localStorage.getItem("portfolio-theme");
+        } catch {}
+        const dark =
+          saved === "dark" ||
+          (saved !== "light" &&
+            window.matchMedia?.("(prefers-color-scheme: dark)").matches);
+        document.documentElement.classList.toggle("dark", Boolean(dark));
+      })();
+    </script>
+    <style>
+      html {
+        background: #f9f9f9;
+        color-scheme: light;
+      }
+      html.dark {
+        background: #0f1117;
+        color-scheme: dark;
+      }
+    </style>
     <title>Charanaraj N | Front-End Developer</title>
   </head>
   <body>
