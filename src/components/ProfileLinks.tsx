@@ -17,14 +17,19 @@ const profiles = [
   { label: "Email", icon: faEnvelope, url: "mailto:ncharanaraj@gmail.com" },
 ];
 
-export default function ProfileLinks() {
+export default function ProfileLinks({
+  labeled = false,
+}: { labeled?: boolean }) {
   return (
     <div className="profile-links">
-      {profiles.map(({ label, icon, url }) => (
-        <a href={url} key={label} aria-label={label} title={label}>
-          <FontAwesomeIcon icon={icon} />
-        </a>
-      ))}
+      {profiles
+        .filter(({ label }) => !labeled || label !== "Medium")
+        .map(({ label, icon, url }) => (
+          <a href={url} key={label} aria-label={label} title={label}>
+            <FontAwesomeIcon icon={icon} />
+            {labeled && label}
+          </a>
+        ))}
     </div>
   );
 }

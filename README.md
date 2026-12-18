@@ -11,11 +11,16 @@ This portfolio is being redesigned to showcase React and Angular work, with MERN
 - **Step 7 complete.** Connected Tailwind CSS 4 to Vite and applied the V2 typography to the existing layout.
 - **Step 8 complete.** The header switches between light and dark themes. The footer restores the system preference.
 - **Step 9 complete.** Added the sticky V2 header, reading progress, active links and full-screen mobile navigation.
-- **Next up — Step 10.** Build the hero and About sections.
+- **Step 10 complete.** Added the responsive hero and About section, local portrait, profile links and project shortcut.
+- **Next up — Step 11.** Add professional experience.
+
+## Introduction
+
+[LandingSection](src/components/LandingSection.tsx) uses the local [portrait](src/images/profile.jpg) and the same résumé request as the header. [AboutSection](src/components/AboutSection.tsx) describes the development approach and technical focus. Experience totals, location and project metrics are omitted until confirmed.
 
 ## Navigation
 
-[Header](src/components/Header.tsx) uses one section list for desktop and mobile. Home, Projects and Contact link to existing content. Add entries as the remaining sections are built. Below 1024px, a modal menu supports Escape, keyboard focus containment and internal scrolling. Motion follows the device preference.
+[Header](src/components/Header.tsx) uses one section list for desktop and mobile. Home, About, Projects and Contact link to existing content. Add entries as the remaining sections are built. Below 1024px, a modal menu supports Escape, keyboard focus containment and internal scrolling. Motion follows the device preference.
 
 The résumé action opens an email draft until a PDF is available. GitHub, LinkedIn, Medium and email remain accessible from the footer and mobile menu.
 
@@ -57,7 +62,7 @@ Use Node.js 22.22.2+, 24.15+ or 26.x and npm. Run these commands at the reposito
 | `npm ci` | Install the locked dependencies |
 | `npm run dev` or `npm start` | Start Vite, normally at http://localhost:5173 |
 | `npm run typecheck` | Check TypeScript without emitting files |
-| `npm test` | Run navigation, contact and theme tests |
+| `npm test` | Run introduction, navigation, contact and theme tests |
 | `npm run build` | Type-check and build into `dist/` |
 | `npm run preview` | Serve the production build locally |
 

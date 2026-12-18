@@ -1,9 +1,9 @@
+import ResumeLink from "./ResumeLink";
 import { useEffect, useRef, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faArrowRight,
   faBars,
-  faEnvelope,
   faXmark,
 } from "@fortawesome/free-solid-svg-icons";
 import ProfileLinks from "./ProfileLinks";
@@ -12,20 +12,10 @@ import "./Header.css";
 
 const sections = [
   { id: "top", label: "Home" },
+  { id: "about", label: "About" },
   { id: "projects-section", label: "Projects" },
   { id: "contactme-section", label: "Contact" },
 ];
-
-function ResumeLink() {
-  return (
-    <a
-      className="resume-link"
-      href="mailto:ncharanaraj@gmail.com?subject=Resume%20request"
-    >
-      <FontAwesomeIcon icon={faEnvelope} /> Request résumé
-    </a>
-  );
-}
 
 function Brand({ onClick }: { onClick?: () => void }) {
   return (
