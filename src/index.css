@@ -1,17 +1,151 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* Chakra supplies the reset until the existing sections are replaced. */
+@layer theme, base, components;
+@import "tailwindcss/theme.css" layer(theme);
+/* Keep utilities unlayered to outrank Chakra reset selectors. */
+@import "tailwindcss/utilities.css" source("./");
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@font-face {
+  font-family: "Inter";
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2")
+    format("woff2");
 }
 
-html {
-  background-color: #18181b;
+@font-face {
+  font-family: "Instrument Serif";
+  font-display: swap;
+  font-weight: 400;
+  src: url("@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2")
+    format("woff2");
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+@font-face {
+  font-family: "Source Code Pro";
+  font-display: swap;
+  font-weight: 200 900;
+  src: url("@fontsource-variable/source-code-pro/files/source-code-pro-latin-wght-normal.woff2")
+    format("woff2");
+}
+
+@theme static {
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "Source Code Pro", monospace;
+
+  --color-surface: #f9f9f9;
+  --color-panel: #fff;
+  --color-subtle: #f3f3f3;
+  --color-ink: #1b1b1b;
+  --color-muted: #52525b;
+  --color-line: #e4e4e7;
+  --color-accent: #4f46e5;
+  --color-on-accent: #fff;
+
+  --breakpoint-*: initial;
+  --breakpoint-sm: 30rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 90rem;
+  --container-page: 75rem;
+  --spacing-gutter-xs: 0.25rem;
+  --spacing-gutter-sm: 0.5rem;
+  --spacing-gutter-md: 1rem;
+  --spacing-gutter-lg: 1.5rem;
+  --spacing-gutter-xl: 2rem;
+  --spacing-section: 4rem;
+  --spacing-page-margin: 1.5rem;
+
+  --text-display-lg: 4rem;
+  --text-display-lg--line-height: 4.25rem;
+  --text-display-lg--letter-spacing: -0.075rem;
+  --text-display-lg--font-weight: 400;
+
+  --text-display-lg-mobile: 2rem;
+  --text-display-lg-mobile--line-height: 2.25rem;
+  --text-display-lg-mobile--letter-spacing: -0.03125rem;
+  --text-display-lg-mobile--font-weight: 400;
+
+  --text-headline-lg: 2.5rem;
+  --text-headline-lg--line-height: 2.75rem;
+  --text-headline-lg--letter-spacing: -0.0375rem;
+  --text-headline-lg--font-weight: 400;
+
+  --text-headline-lg-mobile: 1.75rem;
+  --text-headline-lg-mobile--line-height: 2rem;
+  --text-headline-lg-mobile--letter-spacing: -0.01875rem;
+  --text-headline-lg-mobile--font-weight: 400;
+
+  --text-headline-md: 1.75rem;
+  --text-headline-md--line-height: 2.125rem;
+  --text-headline-md--letter-spacing: -0.01875rem;
+  --text-headline-md--font-weight: 400;
+
+  --text-title-lg: 1.25rem;
+  --text-title-lg--line-height: 1.75rem;
+  --text-title-lg--letter-spacing: -0.0125rem;
+  --text-title-lg--font-weight: 600;
+
+  --text-title-md: 1rem;
+  --text-title-md--line-height: 1.5rem;
+  --text-title-md--letter-spacing: -0.00625rem;
+  --text-title-md--font-weight: 600;
+
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: 1.8125rem;
+  --text-body-lg--letter-spacing: 0rem;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 0.9375rem;
+  --text-body-md--line-height: 1.5rem;
+  --text-body-md--letter-spacing: 0rem;
+  --text-body-md--font-weight: 400;
+
+  --text-label-lg: 0.875rem;
+  --text-label-lg--line-height: 1.25rem;
+  --text-label-lg--letter-spacing: 0rem;
+  --text-label-lg--font-weight: 500;
+
+  --text-label-sm: 0.75rem;
+  --text-label-sm--line-height: 1rem;
+  --text-label-sm--letter-spacing: 0.025rem;
+  --text-label-sm--font-weight: 500;
+
+  --text-mono-md: 0.875rem;
+  --text-mono-md--line-height: 1.25rem;
+  --text-mono-md--letter-spacing: 0rem;
+  --text-mono-md--font-weight: 500;
+
+  --text-mono-sm: 0.75rem;
+  --text-mono-sm--line-height: 1rem;
+  --text-mono-sm--letter-spacing: 0.0375rem;
+  --text-mono-sm--font-weight: 500;
+}
+
+@layer base {
+  :root.dark {
+    color-scheme: dark;
+    --color-surface: #0f1117;
+    --color-panel: #18181b;
+    --color-subtle: #18181b;
+    --color-ink: #fafafa;
+    --color-muted: #a1a1aa;
+    --color-line: #27272a;
+    --color-accent: #818cf8;
+    --color-on-accent: #0f1117;
+  }
+}
+
+@utility page-shell {
+  width: min(100% - 2 * var(--spacing-gutter-md), var(--container-page));
+  margin-inline: auto;
+  @variant md {
+    width: min(100% - 2 * var(--spacing-gutter-xl), var(--container-page));
+  }
+  @variant lg {
+    width: min(100% - 6rem, var(--container-page));
+  }
 }

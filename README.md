@@ -8,7 +8,17 @@ This portfolio is being redesigned to showcase React and Angular work, with MERN
 - **Step 4 complete.** The approved stack is React 19, TypeScript, Vite, Tailwind CSS 4 and React Router. The site will use local assets and static content files without external API integrations.
 - **Step 5 complete.** The annotated tag [cra-baseline](https://github.com/ncharanaraj/portfolio/tree/cra-baseline) preserves the committed React 18 app and lockfile at `9f07ea8`.
 - **Step 6 complete.** Migrated the app and tests to TypeScript, replaced Create React App with Vite and added Vitest. The contact section now opens an email draft instead of simulating delivery.
-- **Next up — Step 7.** Configure Tailwind CSS and the portfolio design tokens.
+- **Step 7 complete.** Connected Tailwind CSS 4 to Vite and applied the V2 typography to the existing layout.
+- **Next up — Step 8.** Add a theme switcher and persist the selected theme.
+
+## Design system
+
+[Global styles](src/index.css) define the Stitch V2 tokens. Tailwind utilities are available alongside Chakra. Chakra still supplies the CSS reset, so Tailwind Preflight is omitted during the transition.
+
+- Use `font-display` for Instrument Serif, `font-sans` for Inter and `font-mono` for Source Code Pro. Vite bundles the Latin WOFF2 files locally.
+- Pair `text-display-lg-mobile` with `md:text-display-lg` for the hero. The type scale includes line height, tracking and weight.
+- Use `bg-surface text-ink`, `text-muted`, `border-line` and `bg-accent text-on-accent`. Adding the `dark` class to the HTML element switches these tokens. Existing hard-coded Chakra section colors remain until those sections are rebuilt.
+- Use `page-shell` for a centered layout capped at 1200px and `py-section` for 64px vertical spacing. At a 16px base, sm, md, lg, xl and 2xl start at 480, 768, 1024, 1280 and 1440px respectively.
 
 ## Restore the original app
 

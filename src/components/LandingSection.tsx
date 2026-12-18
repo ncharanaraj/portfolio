@@ -22,14 +22,11 @@ const LandingSection = () => (
           {greeting}
         </Heading>
       </VStack>
-      <VStack spacing={6}>
-        <Heading as="h1" size="3xl" noOfLines={1}>
-          {bio1}
-        </Heading>
-        <Heading as="h1" size="3xl" noOfLines={1}>
-          {bio2}
-        </Heading>
-      </VStack>
+      <h1 className="font-display text-display-lg-mobile md:text-display-lg text-center">
+        {bio1}
+        <br />
+        {bio2}
+      </h1>
     </VStack>
   </FullScreenSection>
 );
