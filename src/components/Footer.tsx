@@ -1,5 +1,4 @@
-import React from "react";
-import {Box, Flex} from "@chakra-ui/react";
+import { Box, Flex } from "@chakra-ui/react";
 
 const Footer = () => {
   return (
@@ -14,7 +13,7 @@ const Footer = () => {
           maxWidth="1024px"
           height={16}
         >
-          <p>Charan • © 2023</p>
+          <p>Charan • © {new Date().getFullYear()}</p>
         </Flex>
       </footer>
     </Box>
