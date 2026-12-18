@@ -1,0 +1,226 @@
+.work,
+.study {
+  padding-block: clamp(2rem, 5vw, 4rem);
+  color: var(--color-ink);
+}
+.work {
+  background: var(--color-subtle);
+  border-bottom: 1px solid var(--color-line);
+}
+.work h2,
+.study h1 {
+  margin: 0.75rem 0 1.5rem;
+  font: 400 clamp(2rem, 4vw, 2.5rem)/1.1 var(--font-display);
+}
+.study h1 {
+  font-size: clamp(2.75rem, 6vw, 4rem);
+}
+.work-filters,
+.work-tags,
+.work-links,
+.study nav {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.work-filters {
+  margin-bottom: 1.5rem;
+}
+.work-filters button,
+.work-more,
+.work-tags li,
+.work .study-link {
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  min-height: 44px;
+  padding: 0.625rem 1rem;
+  background: var(--color-panel);
+  font: 500 0.875rem/1.5 var(--font-sans);
+}
+.work-filters button[aria-pressed="true"],
+.work .study-link {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  border-color: transparent;
+}
+.work button:hover {
+  border-color: var(--color-accent);
+}
+:is(.work, .study) a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+:is(.work, .study) :is(button, a):focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+.work-more {
+  display: block;
+  margin: 2rem auto 0;
+}
+.work-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+.work-grid article {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: 0.5rem;
+  background: var(--color-panel);
+}
+.work-preview {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: contain;
+  background: var(--color-subtle);
+  display: block;
+}
+.work-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 0.85rem;
+  flex: 1;
+  padding: clamp(1rem, 2.5vw, 2rem);
+}
+.work-copy h3,
+.study h2 {
+  font: 400 2rem/1.1 var(--font-display);
+}
+.work-copy h3 + p,
+.study p:not(.section-label) {
+  color: var(--color-muted);
+  line-height: 1.65;
+  max-width: 62ch;
+}
+.work-tags {
+  list-style: none;
+  margin-bottom: 0.6rem;
+}
+.work-tags li {
+  font: 500 0.75rem/1.5 var(--font-mono);
+  min-height: 0;
+  padding: 0.25rem 0.625rem;
+  background: var(--color-surface);
+}
+.work .study-link {
+  margin-top: auto;
+}
+.work-links {
+  gap: 0 1.25rem;
+}
+.work-links a,
+.study nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-accent);
+  font-weight: 500;
+  font-size: 0.875rem;
+}
+.study .work-tags {
+  margin-top: 1.25rem;
+}
+.study .work-preview {
+  max-width: 60rem;
+  margin: 2rem auto;
+  border-radius: 0.5rem;
+}
+.study section {
+  padding: 2rem 0;
+  display: grid;
+  gap: 1rem;
+  border-top: 1px solid var(--color-line);
+}
+.study nav {
+  justify-content: space-between;
+  border-top: 1px solid var(--color-line);
+  padding-top: 1rem;
+}
+.illustration {
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(130deg, #292152, #5655bd);
+  container-type: inline-size;
+}
+.illustration small {
+  position: absolute;
+  bottom: 3%;
+  right: 4%;
+  color: white;
+  font: 500 2.4cqw var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.sample-window {
+  width: 74%;
+  padding: 3cqw 4cqw;
+  border-radius: 2cqw;
+  color: #24243d;
+  background: #fff;
+  font: 600 3cqw var(--font-sans);
+}
+.sample-window > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2cqw;
+  padding-block: 1.5cqw;
+}
+.sample-window .sample-row {
+  border-top: 1px solid #ddd;
+  font-size: 2.4cqw;
+}
+.sample-row i {
+  background: #d8dcff;
+  width: 5cqw;
+  height: 5cqw;
+  border-radius: 50%;
+}
+.sample-row span {
+  margin-left: auto;
+  color: #4f46e5;
+}
+.sample-window .sample-bars {
+  height: 25cqw;
+  align-items: end;
+  background: repeating-linear-gradient(#eee 0 1px, transparent 1px 6cqw);
+}
+.sample-bars i {
+  background: #5046dc;
+  flex: 1;
+  border-radius: 0.6cqw 0.6cqw 0 0;
+}
+.sample-bars i:nth-child(3n) {
+  background: #62b7b9;
+}
+@media (width>=48rem) {
+  .work-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .work-grid .work-feature {
+    grid-column: 1/-1;
+  }
+  .study section {
+    grid-template-columns: 1fr 2fr;
+  }
+}
+@media (width>=64rem) {
+  .work-grid .work-feature {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+  }
+  .work-feature .work-preview {
+    align-self: center;
+  }
+  .work-feature .work-copy {
+    justify-content: center;
+  }
+  .work-feature .study-link {
+    margin-top: 0;
+  }
+}

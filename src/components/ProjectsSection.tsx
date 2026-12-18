@@ -1,66 +1,84 @@
-import photo1 from "../images/photo1.jpg";
-import photo2 from "../images/photo2.jpg";
-import photo3 from "../images/photo3.jpg";
-import photo4 from "../images/photo4.jpg";
+﻿import { useState } from "react";
+import { Link } from "react-router";
+import { projects, filters, projectPath, type Filter } from "../data/projects";
+import { ProjectPreview, ProjectLinks, ProjectTags } from "./ProjectParts";
+import "./Projects.css";
 
-import FullScreenSection from "./FullScreenSection";
-import { Box, Heading } from "@chakra-ui/react";
-import Card from "./Card";
-
-const projects = [
-  {
-    title: "React Space",
-    description:
-      "Handy tool belt to create amazing AR components in a React app, with redux integration via middleware️",
-    imageSrc: photo1,
-  },
-  {
-    title: "React Infinite Scroll",
-    description:
-      "A scrollable bottom sheet with virtualisation support, native animations at 60 FPS and fully implemented in JS land 🔥️",
-    imageSrc: photo2,
-  },
-  {
-    title: "Photo Gallery",
-    description:
-      "A One-stop shop for photographers to share and monetize their photos, allowing them to have a second source of income",
-    imageSrc: photo3,
-  },
-  {
-    title: "Event planner",
-    description:
-      "A mobile application for leisure seekers to discover unique events and activities in their city with a few taps",
-    imageSrc: photo4,
-  },
-];
-
-const ProjectsSection = () => {
-  return (
-    <FullScreenSection
-      backgroundColor="var(--color-subtle)"
-      p={8}
-      alignItems="flex-start"
-      spacing={8}
-    >
-      <Heading as="h2" tabIndex={-1} id="projects-section">
-        Featured Projects
-      </Heading>
-      <Box
-        display="grid"
-        gridTemplateColumns="repeat(2,minmax(0,1fr))"
-        gridGap={8}
-      >
-        {projects.map((project) => (
-          <Card
-            key={project.title}
-            title={project.title}
-            description={project.description}
-            imageSrc={project.imageSrc}
-          />
-        ))}
-      </Box>
-    </FullScreenSection>
+export function useProjectView() {
+  const [filter, setFilter] = useState<Filter>("All");
+  const [expanded, setExpanded] = useState(false);
+  return { filter, setFilter, expanded, setExpanded };
+}
+export default function ProjectsSection({
+  filter,
+  setFilter,
+  expanded,
+  setExpanded,
+}: ReturnType<typeof useProjectView>) {
+  const matches = projects.filter(
+    (p) => filter === "All" || p.filters.includes(filter),
   );
-};
-
-export default ProjectsSection;
+  const visible = expanded ? matches : matches.slice(0, 3);
+  return (
+    <section
+      id="projects-section"
+      className="work"
+      tabIndex={-1}
+      aria-labelledby="projects-title"
+    >
+      <div className="page-shell">
+        <p className="section-label">[03 // Selected work]</p>
+        <h2 id="projects-title">Featured Projects.</h2>
+        <div className="work-filters" role="group" aria-label="Filter projects">
+          {filters.map((f) => (
+            <button
+              type="button"
+              key={f}
+              aria-pressed={filter === f}
+              onClick={() => {
+                setFilter(f);
+                setExpanded(false);
+              }}
+            >
+              {f}
+            </button>
+          ))}
+        </div>
+        <p className="sr-only" aria-live="polite">
+          Showing {visible.length} of {matches.length} projects
+        </p>
+        <div className="work-grid" id="project-list">
+          {visible.map((p, i) => (
+            <article className={i === 0 ? "work-feature" : ""} key={p.slug}>
+              <ProjectPreview project={p} />
+              <div className="work-copy">
+                <p className="section-label">{p.category}</p>
+                <h3>{p.title}</h3>
+                <p>{p.summary}</p>
+                <ProjectTags project={p} />
+                <Link
+                  className="study-link"
+                  aria-label={"View case study for " + p.title}
+                  to={projectPath(p)}
+                >
+                  View case study →
+                </Link>
+                <ProjectLinks project={p} />
+              </div>
+            </article>
+          ))}
+        </div>
+        {matches.length > 3 && (
+          <button
+            className="work-more"
+            aria-controls="project-list"
+            aria-expanded={expanded}
+            onClick={() => setExpanded(!expanded)}
+          >
+            {expanded ? "Show fewer projects" : "Show more projects"}
+          </button>
+        )}
+      </div>
+    </section>
+  );
+}

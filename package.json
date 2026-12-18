@@ -24,7 +24,8 @@
     "@fortawesome/react-fontawesome": "^3.5.0",
     "framer-motion": "^12.43.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "react-router": "^7.18.8"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",

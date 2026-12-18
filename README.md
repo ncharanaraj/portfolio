@@ -13,7 +13,16 @@ This portfolio is being redesigned to showcase React and Angular work, with MERN
 - **Step 9 complete.** Added the sticky V2 header, reading progress, active links and full-screen mobile navigation.
 - **Step 10 complete.** Added the responsive hero and About section, local portrait, profile links and project shortcut.
 - **Step 11 complete.** Added a responsive professional timeline and Experience navigation.
-- **Next up — Step 12.** Replace the coursework cards with featured projects and case studies.
+- **Step 12 complete.** Replaced the coursework gallery with five filterable projects, dedicated case studies and source links.
+- **Next up — Step 13.** Add skills, education and certifications.
+
+## Featured projects
+
+CareFlow, Employee Directory and DevTinder appear first. Show more reveals BloomPlan AI and Interactive Dashboard. Filters apply to the full collection. The Angular directory links to local setup instructions. DevTinder links to both its client and API repositories.
+
+- Edit [projects.ts](src/data/projects.ts) to change order, filters, repository names and case study text. Keep slugs unique.
+- [ProjectParts](src/components/ProjectParts.tsx) uses local covers from [my GitHub profile](https://github.com/ncharanaraj/ncharanaraj) and labeled illustrations for Employee Directory and Interactive Dashboard.
+- React Router renders each case study at `/projects/<slug>/`. The [Vite configuration](vite.config.ts) emits an HTML entry for each route so direct visits work on static hosts serving `dist/` from the domain root. Each entry loads the React app. No API keys or portfolio backend are required.
 
 ## Professional experience
 
@@ -67,11 +76,11 @@ Use Node.js 22.22.2+, 24.15+ or 26.x and npm. Run these commands at the reposito
 | `npm ci` | Install the locked dependencies |
 | `npm run dev` or `npm start` | Start Vite, normally at http://localhost:5173 |
 | `npm run typecheck` | Check TypeScript without emitting files |
-| `npm test` | Run introduction, experience, navigation, contact and theme tests |
+| `npm test` | Run project, introduction, experience, navigation, contact and theme tests |
 | `npm run build` | Type-check and build into `dist/` |
 | `npm run preview` | Serve the production build locally |
 
-The [entry point](src/main.tsx) mounts [App](src/App.tsx). The [project cards](src/components/ProjectsSection.tsx) still contain coursework examples. Their detail links, the responsive redesign and case study routes are pending. The [original assignment](INSTRUCTIONS.md) is retained for context.
+The [entry point](src/main.tsx) mounts [App](src/App.tsx). The [original assignment](INSTRUCTIONS.md) is retained for context.
 
 ## Step 6 verification
 
