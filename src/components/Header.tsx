@@ -1,127 +1,172 @@
-import ThemeToggle, { type ToggleProps } from "./ThemeToggle";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
 import {
-  faGithub,
-  faLinkedin,
-  faMedium,
-} from "@fortawesome/free-brands-svg-icons";
-import { Box, HStack } from "@chakra-ui/react";
+  faArrowRight,
+  faBars,
+  faEnvelope,
+  faXmark,
+} from "@fortawesome/free-solid-svg-icons";
+import ProfileLinks from "./ProfileLinks";
+import ThemeToggle, { type ToggleProps } from "./ThemeToggle";
+import "./Header.css";
 
-const socials = [
-  {
-    icon: faEnvelope,
-    url: "mailto:ncharanaraj@gmail.com",
-  },
-  {
-    icon: faGithub,
-    url: "https://github.com/ncharanaraj",
-  },
-  {
-    icon: faLinkedin,
-    url: "https://www.linkedin.com/in/ncharanaraj/",
-  },
-  {
-    icon: faMedium,
-    url: "https://medium.com/@ncharanaraj",
-  },
+const sections = [
+  { id: "top", label: "Home" },
+  { id: "projects-section", label: "Projects" },
+  { id: "contactme-section", label: "Contact" },
 ];
 
-const Header = (props: ToggleProps) => {
-  const headerRef = useRef<HTMLDivElement>(null);
+function ResumeLink() {
+  return (
+    <a
+      className="resume-link"
+      href="mailto:ncharanaraj@gmail.com?subject=Resume%20request"
+    >
+      <FontAwesomeIcon icon={faEnvelope} /> Request résumé
+    </a>
+  );
+}
+
+function Brand({ onClick }: { onClick?: () => void }) {
+  return (
+    <a className="brand" href="#top" onClick={onClick}>
+      <span aria-hidden="true">
+        CN<span>.</span>
+      </span>{" "}
+      Charanaraj N
+    </a>
+  );
+}
+
+export default function Header(props: ToggleProps) {
+  const [active, setActive] = useState("top");
+  const [open, setOpen] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const progress = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    let prevScrollPos = window.scrollY;
-
-    const handleScroll = () => {
-      const currentScrollPos = window.scrollY;
-      const headerElement = headerRef.current;
-      if (!headerElement) {
-        return;
+    const desktop = window.matchMedia?.("(min-width: 64rem)");
+    function update() {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const fraction =
+        max > 0 ? Math.max(0, Math.min(1, window.scrollY / max)) : 0;
+      if (progress.current)
+        progress.current.style.transform = "scaleX(" + fraction + ")";
+      if (fraction === 0) return setActive("top");
+      let current = "top";
+      for (const { id } of sections) {
+        const target = document.getElementById(id);
+        if (
+          target &&
+          target.getBoundingClientRect().top <=
+            Math.max(96, window.innerHeight * 0.35)
+        )
+          current = id;
       }
-      if (
-        headerElement.matches(":focus-within") ||
-        prevScrollPos > currentScrollPos
-      ) {
-        headerElement.style.transform = "translateY(0)";
-      } else {
-        headerElement.style.transform = "translateY(-200px)";
-      }
-      prevScrollPos = currentScrollPos;
-    };
-    window.addEventListener("scroll", handleScroll);
-
+      setActive(fraction === 1 ? sections[sections.length - 1].id : current);
+    }
+    function resize() {
+      if (desktop?.matches && dialog.current?.open) dialog.current.close();
+      update();
+    }
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", resize);
+    const observer =
+      typeof ResizeObserver !== "undefined" ? new ResizeObserver(update) : null;
+    observer?.observe(document.body);
     return () => {
-      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", resize);
+      observer?.disconnect();
     };
   }, []);
 
-  const handleClick = (anchor: string) => () => {
-    const id = `${anchor}-section`;
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
-    }
-  };
+  function close() {
+    dialog.current?.close();
+  }
+  function navigation(mobile = false) {
+    return (
+      <nav
+        aria-label={mobile ? "Mobile" : "Primary"}
+        className={mobile ? "menu-links" : "desktop-links"}
+      >
+        {sections.map(({ id, label }, index) => (
+          <a
+            key={id}
+            href={"#" + id}
+            aria-current={active === id ? "location" : undefined}
+            onClick={mobile ? close : undefined}
+          >
+            {mobile && <span aria-hidden="true">0{index + 1} /</span>}
+            {label}
+            {mobile && <FontAwesomeIcon icon={faArrowRight} />}
+          </a>
+        ))}
+      </nav>
+    );
+  }
 
   return (
-    <Box
-      position="fixed"
-      top={0}
-      left={0}
-      right={0}
-      zIndex="sticky"
-      transitionProperty="transform"
-      transitionDuration=".3s"
-      transitionTimingFunction="ease-in-out"
-      backgroundColor="var(--color-panel)"
-      borderBottom="1px solid var(--color-line)"
-      ref={headerRef}
-      onFocus={(e) => {
-        e.currentTarget.style.transform = "translateY(0)";
-      }}
-    >
-      <Box color="var(--color-ink)" maxWidth="1280px" margin="0 auto">
-        <HStack
-          px={{ base: 3, md: 12 }}
-          flexWrap="wrap"
-          py={2}
-          justifyContent="space-between"
-          alignItems="center"
-        >
-          <nav>
-            <HStack spacing={{ base: 3, md: 8 }}>
-              {socials.map(({ icon, url }) => (
-                <a
-                  key={url}
-                  href={url}
-                  aria-label={icon.iconName}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <FontAwesomeIcon icon={icon} size="lg" key={url} />
-                </a>
-              ))}
-            </HStack>
-          </nav>
-          <nav>
-            <HStack spacing={{ base: 3, md: 8 }}>
-              <a href="#projects-section" onClick={handleClick("projects")}>
-                Projects
-              </a>
-              <a href="#contactme-section" onClick={handleClick("contactme")}>
-                Contact Me
-              </a>
-            </HStack>
-          </nav>
+    <header className="site-header">
+      <div className="header-row page-shell">
+        <Brand />
+        {navigation()}
+        <div className="header-actions">
           <ThemeToggle {...props} />
-        </HStack>
-      </Box>
-    </Box>
+          <ResumeLink />
+          <button
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-haspopup="dialog"
+            className="menu-button"
+            onClick={() => {
+              dialog.current?.showModal();
+              dialog.current
+                ?.querySelector<HTMLButtonElement>(".menu-button")
+                ?.focus();
+              setOpen(true);
+            }}
+          >
+            <FontAwesomeIcon icon={faBars} />
+          </button>
+        </div>
+      </div>
+      <div ref={progress} className="reading-progress" aria-hidden="true" />
+      <dialog
+        ref={dialog}
+        id="mobile-menu"
+        aria-label="Navigation menu"
+        onClose={() => setOpen(false)}
+      >
+        <div className="menu-content page-shell">
+          <div className="header-row">
+            <Brand onClick={close} />
+            <div className="header-actions">
+              <ThemeToggle {...props} />
+              <button
+                type="button"
+                aria-label="Close navigation menu"
+                className="menu-button"
+                onClick={close}
+              >
+                <FontAwesomeIcon icon={faXmark} />
+              </button>
+            </div>
+          </div>
+          <div className="menu-index">
+            <p>[Navigation // Index]</p>
+            {navigation(true)}
+          </div>
+          <div className="menu-footer">
+            <ResumeLink />
+            <ProfileLinks />
+            <p>Open to front-end developer opportunities</p>
+          </div>
+        </div>
+      </dialog>
+    </header>
   );
-};
-export default Header;
+}

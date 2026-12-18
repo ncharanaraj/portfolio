@@ -8,7 +8,7 @@ export default function ContactMeSection() {
       justifyContent="center"
       spacing={8}
     >
-      <Heading as="h2" id="contactme-section">
+      <Heading as="h2" tabIndex={-1} id="contactme-section">
         Contact me
       </Heading>
       <Link href="mailto:ncharanaraj@gmail.com">ncharanaraj@gmail.com</Link>

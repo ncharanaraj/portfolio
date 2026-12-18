@@ -22,13 +22,13 @@ function App() {
   const { manager, mode, toggle, reset, followsSystem } = usePortfolioTheme();
   return (
     <ChakraProvider theme={theme} colorModeManager={manager}>
-      <main>
-        <Header mode={mode} toggle={toggle} />
+      <Header mode={mode} toggle={toggle} />
+      <main id="top" tabIndex={-1}>
         <LandingSection />
         <ProjectsSection />
         <ContactMeSection />
-        <Footer reset={reset} followsSystem={followsSystem} />
       </main>
+      <Footer reset={reset} followsSystem={followsSystem} />
     </ChakraProvider>
   );
 }

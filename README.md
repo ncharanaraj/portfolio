@@ -10,7 +10,14 @@ This portfolio is being redesigned to showcase React and Angular work, with MERN
 - **Step 6 complete.** Migrated the app and tests to TypeScript, replaced Create React App with Vite and added Vitest. The contact section now opens an email draft instead of simulating delivery.
 - **Step 7 complete.** Connected Tailwind CSS 4 to Vite and applied the V2 typography to the existing layout.
 - **Step 8 complete.** The header switches between light and dark themes. The footer restores the system preference.
-- **Next up — Step 9.** Build the V2 header and mobile navigation.
+- **Step 9 complete.** Added the sticky V2 header, reading progress, active links and full-screen mobile navigation.
+- **Next up — Step 10.** Build the hero and About sections.
+
+## Navigation
+
+[Header](src/components/Header.tsx) uses one section list for desktop and mobile. Home, Projects and Contact link to existing content. Add entries as the remaining sections are built. Below 1024px, a modal menu supports Escape, keyboard focus containment and internal scrolling. Motion follows the device preference.
+
+The résumé action opens an email draft until a PDF is available. GitHub, LinkedIn, Medium and email remain accessible from the footer and mobile menu.
 
 ## Theme behavior
 

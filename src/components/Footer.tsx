@@ -1,3 +1,4 @@
+import ProfileLinks from "./ProfileLinks";
 import { Box, Flex } from "@chakra-ui/react";
 
 const Footer = ({
@@ -18,9 +19,12 @@ const Footer = ({
           justifyContent="center"
           alignItems="center"
           maxWidth="1024px"
-          height={16}
+          minHeight={16}
+          wrap="wrap"
+          py={2}
         >
           <p>Charan • © {new Date().getFullYear()}</p>
+          <ProfileLinks />
           <button
             type="button"
             className="theme-control"
