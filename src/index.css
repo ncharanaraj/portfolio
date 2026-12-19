@@ -1,9 +1,4 @@
-/* Chakra supplies the reset until the existing sections are replaced. */
-@layer theme, base, components;
-@import "tailwindcss/theme.css" layer(theme);
-/* Keep utilities unlayered to outrank Chakra reset selectors. */
-@import "tailwindcss/utilities.css" source("./");
-
+@import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
 @font-face {
@@ -175,4 +170,34 @@
 .theme-control:disabled {
   color: var(--color-muted);
   cursor: default;
+}
+@layer base {
+  body {
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+  button:enabled {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+  main:focus {
+    outline: none;
+  }
+}
+.skip-link {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 100;
+  background: var(--color-panel);
+  color: var(--color-ink);
+  padding: 0.75rem;
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: none;
 }

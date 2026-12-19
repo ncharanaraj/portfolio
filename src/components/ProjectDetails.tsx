@@ -1,5 +1,4 @@
 import NotFound from "./NotFound";
-import { useLayoutEffect } from "react";
 import { Link, useParams } from "react-router";
 import { projects, projectPath } from "../data/projects";
 import { ProjectLinks, ProjectPreview, ProjectTags } from "./ProjectParts";
@@ -9,16 +8,14 @@ export default function ProjectDetails(props: ToggleProps) {
   const { slug } = useParams();
   const index = projects.findIndex((p) => p.slug === slug);
   const project = projects[index];
-  useLayoutEffect(() => {
-    document.title = (project?.title ?? "Page not found") + " | Charanaraj N";
-  }, [project]);
+
   const previous = projects[(index + projects.length - 1) % projects.length];
   const next = projects[(index + 1) % projects.length];
   return (
     <>
       <header className="site-header">
         <div className="page-shell header-row">
-          <Link aria-label="Home" className="brand" to="/">
+          <Link aria-label="CN. Home" className="brand" to="/">
             <span>
               CN<span>.</span>
             </span>

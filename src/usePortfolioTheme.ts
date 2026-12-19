@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 
 type Mode = "light" | "dark";
 const key = "portfolio-theme";
@@ -22,6 +22,7 @@ export function usePortfolioTheme() {
 
   useLayoutEffect(() => {
     document.documentElement.classList.toggle("dark", mode === "dark");
+    document.documentElement.style.colorScheme = mode;
   }, [mode]);
 
   useEffect(() => {
@@ -50,19 +51,8 @@ export function usePortfolioTheme() {
     }
   }
 
-  // Chakra must follow the resolved mode without persisting a second preference.
-  const manager = useMemo(
-    () => ({
-      type: "localStorage" as const,
-      get: () => mode,
-      set: () => {},
-    }),
-    [mode],
-  );
-
   return {
     mode,
-    manager,
     followsSystem: preference === null,
     toggle: () => choose(mode === "dark" ? "light" : "dark"),
     reset: () => choose(null),

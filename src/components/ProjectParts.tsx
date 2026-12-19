@@ -1,7 +1,7 @@
 ﻿import type { Project } from "../data/projects";
-import careflow from "../images/projects/CareFlow.png";
-import devtinder from "../images/projects/DevTinder.png";
-import bloomplan from "../images/projects/BloomPlan.png";
+import careflow from "../images/projects/CareFlow.webp";
+import devtinder from "../images/projects/DevTinder.webp";
+import bloomplan from "../images/projects/BloomPlan.webp";
 
 const images: Record<string, string> = { careflow, devtinder, bloomplan };
 
@@ -17,6 +17,7 @@ export function ProjectPreview({
     return (
       <img
         className="work-preview"
+        decoding="async"
         loading={eager ? "eager" : "lazy"}
         src={images[project.slug]}
         alt={project.title + " project cover"}

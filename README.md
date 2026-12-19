@@ -1,6 +1,6 @@
 # Charanaraj N · Front-End Developer Portfolio
 
-This portfolio is being redesigned to showcase React and Angular work, with MERN stack projects as a secondary focus. The app runs on React 19, TypeScript and Vite. Chakra UI still supplies the global reset and theme provider.
+This portfolio showcases React and Angular work, with MERN stack projects as a secondary focus. The app runs on React 19, TypeScript and Vite. Tailwind CSS supplies the reset and design tokens.
 
 ## Redesign progress
 
@@ -16,7 +16,18 @@ This portfolio is being redesigned to showcase React and Angular work, with MERN
 - **Step 12 complete.** Replaced the coursework gallery with five filterable projects, dedicated case studies and source links.
 - **Step 13 complete.** Added technical skills, education and a link to the Meta Front-End Developer credential.
 - **Step 14 complete.** Added direct email and copy actions, social links, a shared footer and recovery links for unknown pages and projects. Configure the static host to serve `dist/404.html` for missing paths with HTTP status 404.
-- **Next up — Step 15.** Review performance, accessibility, SEO and deployment readiness.
+- **Step 15 complete.** Removed Chakra UI and its supporting dependencies, optimized project covers, added keyboard skip navigation and generated route-specific search and sharing metadata.
+
+## Production deployment
+
+1. Use a static host with HTTPS and serve this app at the domain root. A repository subpath such as /portfolio/ needs separate routing and asset configuration.
+2. Set `VITE_SITE_URL` to the final HTTPS origin without a path in the production build environment. This enables canonical links, Open Graph URLs and `sitemap.xml`. Leave it unset during local development. The homepage and each project get distinct titles and descriptions either way.
+3. Run `npm ci`, `npm test` and `npm run build`. Publish only `dist/`. Serve directory index files for project routes and return `404.html` with HTTP 404 for unknown URLs. Revalidate HTML on each visit and cache fingerprinted files under `/assets/` long term.
+4. Verify the homepage, a direct project URL, a missing path and the sitemap on the live domain. Test keyboard navigation, theme switching and email actions on mobile and desktop.
+
+### Step 15 checks
+
+The minified JS bundle fell from 625 kB to 353 kB (114 kB gzip). The three WebP covers total 290 kB, down from 4.8 MB. Original PNGs remain in the repository for editing. All 20 tests passed. The production build passed local Chrome checks for keyboard skip links and horizontal overflow. Automated axe scans covered the homepage, CareFlow, 404 and the mobile menu. A manual screen reader review and live hosting checks remain.
 
 ## Skills and credentials
 
@@ -48,15 +59,15 @@ The résumé action opens an email draft until a PDF is available. GitHub, Linke
 
 The page follows the device color scheme until you choose a theme. The header button shows the mode it will switch to. A manual choice is saved under `portfolio-theme` in local storage and shared across tabs. Select **Use system theme** in the footer to remove the override. With storage blocked, a manual choice lasts until reload.
 
-The small script in [index.html](index.html) applies the initial theme before React loads. Keep its storage key and fallback behavior aligned with [usePortfolioTheme](src/usePortfolioTheme.ts), which handles live changes and synchronizes Chakra with the CSS tokens.
+The small script in [index.html](index.html) applies the initial theme before React loads. Keep its storage key and fallback behavior aligned with [usePortfolioTheme](src/usePortfolioTheme.ts), which handles live changes and updates the document color scheme.
 
 ## Design system
 
-[Global styles](src/index.css) define the Stitch V2 tokens. Tailwind utilities are available alongside Chakra. Chakra still supplies the CSS reset, so Tailwind Preflight is omitted during the transition.
+[Global styles](src/index.css) define the Stitch V2 tokens. Tailwind Preflight provides the CSS reset.
 
 - Use `font-display` for Instrument Serif, `font-sans` for Inter and `font-mono` for Source Code Pro. Vite bundles the Latin WOFF2 files locally.
 - Pair `text-display-lg-mobile` with `md:text-display-lg` for the hero. The type scale includes line height, tracking and weight.
-- Use `bg-surface text-ink`, `text-muted`, `border-line` and `bg-accent text-on-accent`. Adding the `dark` class to the HTML element switches these tokens. The existing Chakra sections use the same color variables.
+- Use `bg-surface text-ink`, `text-muted`, `border-line` and `bg-accent text-on-accent`. Adding the `dark` class to the HTML element switches these tokens.
 - Use `page-shell` for a centered layout capped at 1200px and `py-section` for 64px vertical spacing. At a 16px base, sm, md, lg, xl and 2xl start at 480, 768, 1024, 1280 and 1440px respectively.
 
 ## Restore the original app
@@ -90,4 +101,4 @@ The [entry point](src/main.tsx) mounts [App](src/App.tsx). The [original assignm
 
 ## Step 6 verification
 
-On Node.js 26.13.1, the production build and both Vitest tests passed. The Vite development server returned HTTP 200 for the root page and entry modules. The migration audit reported zero known vulnerabilities. Vite flagged the 562 kB minified JavaScript bundle (180 kB gzip). Recheck bundle size as Chakra is replaced and case study routing is added.
+On Node.js 26.13.1, the production build and both Vitest tests passed. The Vite development server returned HTTP 200 for the root page and entry modules. The migration audit reported zero known vulnerabilities. Vite flagged the 562 kB minified JavaScript bundle (180 kB gzip).

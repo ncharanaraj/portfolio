@@ -37,7 +37,7 @@ export default function CredentialsSection() {
                 </p>
                 <a
                   href={cert.url}
-                  aria-label={"View " + cert.name + " credential on Coursera"}
+                  aria-label={"View credential on Coursera for " + cert.name}
                 >
                   View credential on Coursera <span aria-hidden="true">↗</span>
                 </a>

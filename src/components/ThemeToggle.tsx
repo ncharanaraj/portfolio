@@ -12,8 +12,7 @@ export default function ThemeToggle({ mode, toggle }: ToggleProps) {
       className="theme-control"
       onClick={toggle}
       title={"Switch to " + label.toLowerCase() + " mode"}
-      aria-label="Dark mode"
-      aria-pressed={dark}
+      aria-label={label + " mode"}
     >
       <FontAwesomeIcon icon={dark ? faSun : faMoon} aria-hidden="true" />
       <span aria-hidden="true" className="hidden md:inline">

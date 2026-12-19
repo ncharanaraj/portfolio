@@ -85,3 +85,22 @@ test.each(["/missing", "/projects/missing/"])(
     }
   },
 );
+
+test("navigation updates the page description and indexing policy", () => {
+  window.history.replaceState({}, "", "/missing");
+  try {
+    render(<App />);
+    const robots = () =>
+      document.querySelector('meta[name="robots"]')?.getAttribute("content");
+    expect(robots()).toBe("noindex");
+    fireEvent.click(screen.getByRole("link", { name: "CN. Home" }));
+    expect(robots()).toBe("index, follow");
+    expect(
+      document
+        .querySelector('meta[name="description"]')
+        ?.getAttribute("content"),
+    ).toContain("Angular");
+  } finally {
+    window.history.replaceState({}, "", "/");
+  }
+});

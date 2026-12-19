@@ -18,10 +18,13 @@ function mockSystem(dark: boolean) {
     });
 }
 
-const toggle = () => screen.getByRole("button", { name: "Dark mode" });
+const toggle = () =>
+  screen.getByRole("button", { name: /^(Dark|Light) mode$/ });
 function expectMode(dark: boolean) {
   expect(document.documentElement.classList.contains("dark")).toBe(dark);
-  expect(toggle().getAttribute("aria-pressed")).toBe(String(dark));
+  expect(toggle().getAttribute("aria-label")).toBe(
+    dark ? "Light mode" : "Dark mode",
+  );
   expect(document.documentElement.style.colorScheme).toBe(
     dark ? "dark" : "light",
   );
