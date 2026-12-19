@@ -1,3 +1,4 @@
+import { loadEnv } from "vite";
 import { projects, projectPath } from "./src/data/projects.ts";
 import { metadata } from "./src/metadata.ts";
 import tailwindcss from "@tailwindcss/vite";
@@ -18,7 +19,14 @@ export default defineConfig({
         if (page?.type !== "asset" || typeof page.source !== "string")
           this.error("Missing HTML entry");
         const template = page.source;
-        const site = this.environment.config.env.VITE_SITE_URL;
+        const config = this.environment.config;
+        const { VERCEL_PROJECT_PRODUCTION_URL: domain } = loadEnv(
+          config.mode,
+          config.root,
+          "VERCEL_PROJECT_PRODUCTION_URL",
+        );
+        const site =
+          config.env.VITE_SITE_URL || (domain ? "https://" + domain : "");
         const origin = site ? new URL(site).origin : "";
         if (
           site &&
@@ -45,7 +53,18 @@ export default defineConfig({
               () => `<title>${escapeHtml(title)}</title>\n${head.join("\n")}`,
             );
         }
-        page.source = render("/");
+        // Only the homepage uses the portrait above the fold.
+        const portrait = Object.values(bundle).find(
+          (asset) =>
+            asset.type === "asset" &&
+            asset.originalFileNames.includes("src/images/profile.jpg"),
+        );
+        page.source = portrait
+          ? render("/").replace(
+              "</head>",
+              `<link rel="preload" as="image" fetchpriority="high" href="/${portrait.fileName}"></head>`,
+            )
+          : render("/");
         const paths = projects.map(projectPath);
         for (const path of paths)
           this.emitFile({

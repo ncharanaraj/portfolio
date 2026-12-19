@@ -1,5 +1,7 @@
 # Charanaraj N · Front-End Developer Portfolio
 
+[Live portfolio](https://ncharanaraj.vercel.app/) · [Sitemap](https://ncharanaraj.vercel.app/sitemap.xml)
+
 This portfolio showcases React and Angular work, with MERN stack projects as a secondary focus. The app runs on React 19, TypeScript and Vite. Tailwind CSS supplies the reset and design tokens.
 
 ## Redesign progress
@@ -17,17 +19,20 @@ This portfolio showcases React and Angular work, with MERN stack projects as a s
 - **Step 13 complete.** Added technical skills, education and a link to the Meta Front-End Developer credential.
 - **Step 14 complete.** Added direct email and copy actions, social links, a shared footer and recovery links for unknown pages and projects. Configure the static host to serve `dist/404.html` for missing paths with HTTP status 404.
 - **Step 15 complete.** Removed Chakra UI and its supporting dependencies, optimized project covers, added keyboard skip navigation and generated route-specific search and sharing metadata.
+- **Step 16 complete.** Deployed on Vercel and connected the GitHub repository. Verified all six sitemap URLs, canonical links, HTTP 404 handling and contact actions in both themes on desktop and mobile.
 
 ## Production deployment
 
+The Vercel project `ncharanaraj` builds the Vite app using [vercel.json](vercel.json). Project pages use trailing slashes. Fingerprinted assets are cached for one year. Check the production deployment after each push to `master`.
+
 1. Use a static host with HTTPS and serve this app at the domain root. A repository subpath such as /portfolio/ needs separate routing and asset configuration.
-2. Set `VITE_SITE_URL` to the final HTTPS origin without a path in the production build environment. This enables canonical links, Open Graph URLs and `sitemap.xml`. Leave it unset during local development. The homepage and each project get distinct titles and descriptions either way.
+2. Vercel supplies `VERCEL_PROJECT_PRODUCTION_URL` for canonical links, Open Graph URLs and the sitemap. For another host or a custom domain, set `VITE_SITE_URL` to the public HTTPS origin without a path and rebuild. Leave it unset during local development. The homepage and each project get distinct titles and descriptions either way.
 3. Run `npm ci`, `npm test` and `npm run build`. Publish only `dist/`. Serve directory index files for project routes and return `404.html` with HTTP 404 for unknown URLs. Revalidate HTML on each visit and cache fingerprinted files under `/assets/` long term.
 4. Verify the homepage, a direct project URL, a missing path and the sitemap on the live domain. Test keyboard navigation, theme switching and email actions on mobile and desktop.
 
 ### Step 15 checks
 
-The minified JS bundle fell from 625 kB to 353 kB (114 kB gzip). The three WebP covers total 290 kB, down from 4.8 MB. Original PNGs remain in the repository for editing. All 20 tests passed. The production build passed local Chrome checks for keyboard skip links and horizontal overflow. Automated axe scans covered the homepage, CareFlow, 404 and the mobile menu. A manual screen reader review and live hosting checks remain.
+The minified JS bundle fell from 625 kB to 353 kB (114 kB gzip). The three WebP covers total 290 kB, down from 4.8 MB. Original PNGs remain in the repository for editing. All 20 tests passed. The production build passed local Chrome checks for keyboard skip links and horizontal overflow. Automated axe scans covered the homepage, CareFlow, 404 and the mobile menu. Manual screen reader testing remains outstanding.
 
 ## Skills and credentials
 
