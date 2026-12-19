@@ -1,13 +1,14 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
+import { faDownload } from "@fortawesome/free-solid-svg-icons";
 
 export default function ResumeLink() {
   return (
     <a
       className="resume-link"
-      href="mailto:ncharanaraj@gmail.com?subject=Resume%20request"
+      href="/Charanaraj_N_Frontend_Developer.pdf"
+      download
     >
-      <FontAwesomeIcon icon={faEnvelope} /> Request résumé
+      <FontAwesomeIcon icon={faDownload} /> Download résumé
     </a>
   );
 }

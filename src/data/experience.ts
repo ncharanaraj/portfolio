@@ -10,7 +10,7 @@
 // Newest first. The first entry is highlighted without implying ongoing employment.
 export const experience: Experience[] = [
   {
-    role: "Associate Engineer",
+    role: "Associate Software Engineer",
     organization: "Wegren Technologies Private Limited",
     period: "Mar 2025 – Oct 2026",
     location: "Bengaluru · Remote",

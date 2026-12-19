@@ -20,6 +20,7 @@ This portfolio showcases React and Angular work, with MERN stack projects as a s
 - **Step 14 complete.** Added direct email and copy actions, social links, a shared footer and recovery links for unknown pages and projects. Configure the static host to serve `dist/404.html` for missing paths with HTTP status 404.
 - **Step 15 complete.** Removed Chakra UI and its supporting dependencies, optimized project covers, added keyboard skip navigation and generated route-specific search and sharing metadata.
 - **Step 16 complete.** Deployed on Vercel and connected the GitHub repository. Verified all six sitemap URLs, canonical links, HTTP 404 handling and contact actions in both themes on desktop and mobile.
+- **Step 17 complete.** Added a one-page React and Angular résumé with links to three case studies.
 
 ## Production deployment
 
@@ -52,13 +53,13 @@ Edit [experience.ts](src/data/experience.ts) in reverse chronological order. Ent
 
 ## Introduction
 
-[LandingSection](src/components/LandingSection.tsx) uses the local [portrait](src/images/profile.jpg) and the same résumé request as the header. [AboutSection](src/components/AboutSection.tsx) describes the development approach and technical focus. The introduction omits unverified totals and project metrics.
+[LandingSection](src/components/LandingSection.tsx) uses the local [portrait](src/images/profile.jpg) and the same résumé download as the header. [AboutSection](src/components/AboutSection.tsx) describes the development approach and technical focus. The introduction omits unverified totals and project metrics.
 
 ## Navigation
 
 [Header](src/components/Header.tsx) uses one section list for desktop and mobile. Home, About, Experience, Projects, Skills and Contact link to existing content. Add entries as the remaining sections are built. Below 1024px, a modal menu supports Escape, keyboard focus containment and internal scrolling. Motion follows the device preference.
 
-The résumé action opens an email draft until a PDF is available. GitHub, LinkedIn, Medium and email remain accessible from the footer and mobile menu.
+The header, mobile menu, hero and experience section download the [public PDF](public/Charanaraj_N_Frontend_Developer.pdf). Replace that file with the same filename to update all four links. Keep private contact details out of the public version. GitHub, LinkedIn, Medium and email remain accessible from the footer and mobile menu.
 
 ## Theme behavior
 

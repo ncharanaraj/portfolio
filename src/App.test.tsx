@@ -23,14 +23,22 @@ test("visitors can email the developer directly", () => {
   ).toBe("mailto:ncharanaraj@gmail.com");
 });
 
-test("primary navigation has a valid home target and a working resume request", () => {
+test("primary navigation has a valid home target and a direct resume download", () => {
   render(<App />);
   const home = screen.getByRole("link", { name: "Home" });
   expect(home.getAttribute("aria-current")).toBe("location");
   expect(home.getAttribute("href")).toBe("#" + screen.getByRole("main").id);
-  expect(
-    screen.getAllByRole("link", { name: /Request r/i })[0].getAttribute("href"),
-  ).toBe("mailto:ncharanaraj@gmail.com?subject=Resume%20request");
+  const links = screen.getAllByRole("link", {
+    name: /Download r/i,
+    hidden: true,
+  });
+  expect(links).toHaveLength(4);
+  for (const link of links) {
+    expect(link.getAttribute("href")).toBe(
+      "/Charanaraj_N_Frontend_Developer.pdf",
+    );
+    expect(link.hasAttribute("download")).toBe(true);
+  }
   expect(
     screen
       .getByRole("button", { name: "Open navigation menu" })
@@ -54,7 +62,7 @@ test("hero introduces the developer and links to the project showcase", () => {
 test("experience keeps the latest role visible and lets visitors expand older work", () => {
   render(<App />);
   expect(
-    screen.getByRole("heading", { name: "Associate Engineer" }),
+    screen.getByRole("heading", { name: "Associate Software Engineer" }),
   ).toBeTruthy();
   const button = screen.getByRole("button", { name: "Open Source Developer" });
   const panel = document.getElementById(button.getAttribute("aria-controls")!)!;
