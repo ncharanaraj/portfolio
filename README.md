@@ -22,6 +22,8 @@ This portfolio showcases React and Angular work, with MERN stack projects as a s
 - **Step 16 complete.** Deployed on Vercel and connected the GitHub repository. Verified all six sitemap URLs, canonical links, HTTP 404 handling and contact actions in both themes on desktop and mobile.
 - **Step 17 complete.** Added a one-page React and Angular résumé with links to three case studies.
 
+The homepage uses an optimized 800 x 800 JPEG of the LinkedIn portrait without the platform frame.
+
 ## Production deployment
 
 The Vercel project `ncharanaraj` builds the Vite app using [vercel.json](vercel.json). Project pages use trailing slashes. Fingerprinted assets are cached for one year. Check the production deployment after each push to `master`.

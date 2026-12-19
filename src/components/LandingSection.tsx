@@ -38,8 +38,8 @@ export default function LandingSection() {
         <figure className="portrait">
           <img
             src={profile}
-            width="390"
-            height="480"
+            width="800"
+            height="800"
             alt="Charanaraj N"
             fetchPriority="high"
           />
