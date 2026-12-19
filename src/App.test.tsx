@@ -5,7 +5,7 @@ import App from "./App";
 afterEach(cleanup);
 test("section links point to existing sections", () => {
   render(<App />);
-  for (const name of ["About", "Experience", "Projects", "Contact"]) {
+  for (const name of ["About", "Experience", "Projects", "Skills", "Contact"]) {
     const link = screen.getByRole("link", { name }) as HTMLAnchorElement;
     expect(
       document

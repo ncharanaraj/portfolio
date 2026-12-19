@@ -1,3 +1,5 @@
+import SkillsSection from "./components/SkillsSection";
+import CredentialsSection from "./components/CredentialsSection";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router";
 import { useLayoutEffect } from "react";
 import ProjectDetails from "./components/ProjectDetails";
@@ -54,6 +56,8 @@ function App() {
                   <AboutSection />
                   <ExperienceSection />
                   <ProjectsSection {...view} />
+                  <SkillsSection />
+                  <CredentialsSection />
                   <ContactMeSection />
                 </main>
               </>

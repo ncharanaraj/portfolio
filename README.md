@@ -14,7 +14,12 @@ This portfolio is being redesigned to showcase React and Angular work, with MERN
 - **Step 10 complete.** Added the responsive hero and About section, local portrait, profile links and project shortcut.
 - **Step 11 complete.** Added a responsive professional timeline and Experience navigation.
 - **Step 12 complete.** Replaced the coursework gallery with five filterable projects, dedicated case studies and source links.
-- **Next up — Step 13.** Add skills, education and certifications.
+- **Step 13 complete.** Added technical skills, education and a link to the Meta Front-End Developer credential.
+- **Next up — Step 14.** Finish the contact section, footer and 404 page.
+
+## Skills and credentials
+
+Edit [skills.ts](src/data/skills.ts) to update the six core skills and supporting groups. Supporting technologies and tools start collapsed on narrow screens and can be toggled with Enter or Space. [credentials.ts](src/data/credentials.ts) holds the degree and certification details, including the public [Coursera credential](https://www.coursera.org/account/accomplishments/professional-cert/5QFN8K4D7ULP). These sections use local data and require no API keys.
 
 ## Featured projects
 
@@ -34,7 +39,7 @@ Edit [experience.ts](src/data/experience.ts) in reverse chronological order. Ent
 
 ## Navigation
 
-[Header](src/components/Header.tsx) uses one section list for desktop and mobile. Home, About, Experience, Projects and Contact link to existing content. Add entries as the remaining sections are built. Below 1024px, a modal menu supports Escape, keyboard focus containment and internal scrolling. Motion follows the device preference.
+[Header](src/components/Header.tsx) uses one section list for desktop and mobile. Home, About, Experience, Projects, Skills and Contact link to existing content. Add entries as the remaining sections are built. Below 1024px, a modal menu supports Escape, keyboard focus containment and internal scrolling. Motion follows the device preference.
 
 The résumé action opens an email draft until a PDF is available. GitHub, LinkedIn, Medium and email remain accessible from the footer and mobile menu.
 
@@ -76,7 +81,7 @@ Use Node.js 22.22.2+, 24.15+ or 26.x and npm. Run these commands at the reposito
 | `npm ci` | Install the locked dependencies |
 | `npm run dev` or `npm start` | Start Vite, normally at http://localhost:5173 |
 | `npm run typecheck` | Check TypeScript without emitting files |
-| `npm test` | Run project, introduction, experience, navigation, contact and theme tests |
+| `npm test` | Run project, introduction, experience, skills, credentials, navigation, contact and theme tests |
 | `npm run build` | Type-check and build into `dist/` |
 | `npm run preview` | Serve the production build locally |
 
