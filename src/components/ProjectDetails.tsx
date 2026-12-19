@@ -1,3 +1,4 @@
+import NotFound from "./NotFound";
 import { useLayoutEffect } from "react";
 import { Link, useParams } from "react-router";
 import { projects, projectPath } from "../data/projects";
@@ -9,8 +10,7 @@ export default function ProjectDetails(props: ToggleProps) {
   const index = projects.findIndex((p) => p.slug === slug);
   const project = projects[index];
   useLayoutEffect(() => {
-    document.title =
-      (project?.title ?? "Project not found") + " | Charanaraj N";
+    document.title = (project?.title ?? "Page not found") + " | Charanaraj N";
   }, [project]);
   const previous = projects[(index + projects.length - 1) % projects.length];
   const next = projects[(index + 1) % projects.length];
@@ -23,11 +23,19 @@ export default function ProjectDetails(props: ToggleProps) {
               CN<span>.</span>
             </span>
           </Link>
-          <Link to="/#projects-section">← Back to projects</Link>
+          {project ? (
+            <Link to="/#projects-section">← Back to projects</Link>
+          ) : (
+            <Link to="/">← Back to Home</Link>
+          )}
           <ThemeToggle {...props} />
         </div>
       </header>
-      <main className="study page-shell" tabIndex={-1}>
+      <main
+        id="top"
+        className={project ? "study page-shell" : undefined}
+        tabIndex={-1}
+      >
         {project ? (
           <>
             <p className="section-label">
@@ -55,7 +63,7 @@ export default function ProjectDetails(props: ToggleProps) {
             </nav>
           </>
         ) : (
-          <h1>Project not found</h1>
+          <NotFound />
         )}
       </main>
     </>

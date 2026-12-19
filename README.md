@@ -1,6 +1,6 @@
 # Charanaraj N · Front-End Developer Portfolio
 
-This portfolio is being redesigned to showcase React and Angular work, with MERN stack projects as a secondary focus. The app runs on React 19, TypeScript and Vite. The existing Chakra UI layout remains in place until the design migration.
+This portfolio is being redesigned to showcase React and Angular work, with MERN stack projects as a secondary focus. The app runs on React 19, TypeScript and Vite. Chakra UI still supplies the global reset and theme provider.
 
 ## Redesign progress
 
@@ -15,7 +15,8 @@ This portfolio is being redesigned to showcase React and Angular work, with MERN
 - **Step 11 complete.** Added a responsive professional timeline and Experience navigation.
 - **Step 12 complete.** Replaced the coursework gallery with five filterable projects, dedicated case studies and source links.
 - **Step 13 complete.** Added technical skills, education and a link to the Meta Front-End Developer credential.
-- **Next up — Step 14.** Finish the contact section, footer and 404 page.
+- **Step 14 complete.** Added direct email and copy actions, social links, a shared footer and recovery links for unknown pages and projects. Configure the static host to serve `dist/404.html` for missing paths with HTTP status 404.
+- **Next up — Step 15.** Review performance, accessibility, SEO and deployment readiness.
 
 ## Skills and credentials
 

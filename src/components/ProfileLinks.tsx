@@ -19,11 +19,19 @@ const profiles = [
 
 export default function ProfileLinks({
   labeled = false,
-}: { labeled?: boolean }) {
+  socialOnly = false,
+}: {
+  labeled?: boolean;
+  socialOnly?: boolean;
+}) {
   return (
     <div className="profile-links">
       {profiles
-        .filter(({ label }) => !labeled || label !== "Medium")
+        .filter(
+          ({ label }) =>
+            (!labeled || label !== "Medium") &&
+            (!socialOnly || label !== "Email"),
+        )
         .map(({ label, icon, url }) => (
           <a href={url} key={label} aria-label={label} title={label}>
             <FontAwesomeIcon icon={icon} />

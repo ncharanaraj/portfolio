@@ -1,0 +1,101 @@
+.contact,
+.site-footer {
+  border-top: 1px solid var(--color-line);
+}
+.contact {
+  padding-block: clamp(3rem, 8vw, 7rem);
+}
+.contact h2,
+.missing h1 {
+  font: 400 clamp(2.6rem, 6vw, 5rem)/1.04 var(--font-display);
+  letter-spacing: -0.035em;
+  margin-block: 1.25rem;
+}
+.contact h2 span,
+.error-number span,
+.email-row a {
+  color: var(--color-accent);
+}
+.closing-copy {
+  max-width: 52ch;
+  color: var(--color-muted);
+  line-height: 1.7;
+}
+.email-row,
+.contact-actions,
+.site-footer .page-shell {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.email-row {
+  margin-top: 2rem;
+}
+.email-row a {
+  font: 400 clamp(1.45rem, 4.7vw, 3.5rem)/1.2 var(--font-display);
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.contact [role="status"] {
+  min-height: 2rem;
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+.contact-actions .profile-links {
+  gap: 1.5rem;
+  font-size: 0.95rem;
+}
+.contact-actions .profile-links a {
+  gap: 0.5rem;
+}
+.site-footer {
+  background: var(--color-panel);
+  font-size: 0.875rem;
+}
+.site-footer .page-shell {
+  justify-content: space-between;
+  padding-block: 1.5rem;
+}
+.site-footer .page-shell > a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.site-footer a:hover,
+.email-row a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.missing {
+  display: grid;
+  align-items: center;
+  min-height: calc(100svh - 11rem);
+  text-align: center;
+  padding-block: 3rem;
+  --grid: color-mix(in srgb, var(--color-line) 45%, transparent);
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.error-number {
+  font: 400 clamp(7rem, 18vw, 13rem)/1 var(--font-display);
+  letter-spacing: -0.05em;
+}
+.missing .closing-copy {
+  margin-inline: auto;
+}
+.missing .hero-actions {
+  justify-content: center;
+  margin-top: 2rem;
+}
+@media (max-width: 54rem) {
+  .site-footer .page-shell {
+    justify-content: center;
+  }
+  .site-footer .brand {
+    width: 100%;
+    justify-content: center;
+  }
+}

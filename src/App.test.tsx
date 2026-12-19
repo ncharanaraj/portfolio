@@ -65,3 +65,23 @@ test("experience keeps the latest role visible and lets visitors expand older wo
   fireEvent.click(button);
   expect(button.getAttribute("aria-expanded")).toBe("false");
 });
+
+test.each(["/missing", "/projects/missing/"])(
+  "offers recovery from %s",
+  (path) => {
+    window.history.replaceState({}, "", path);
+    try {
+      render(<App />);
+      expect(
+        screen.getByRole("heading", { name: "Page not found." }),
+      ).toBeTruthy();
+      expect(
+        screen
+          .getByRole("link", { name: /Explore Projects/ })
+          .getAttribute("href"),
+      ).toBe("/#projects-section");
+    } finally {
+      window.history.replaceState({}, "", "/");
+    }
+  },
+);
